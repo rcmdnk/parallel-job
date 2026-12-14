@@ -1,34 +1,26 @@
 # Development
 
-## Poetry
+## uv
 
-Use [Poetry](https://python-poetry.org/) to setup environment.
+Use [uv](https://docs.astral.sh/uv/) to setup environment.
 
-To install poetry, run:
-
-```
-$ pip install poetry
-```
-
-or use `pipx` (`x` is `3` or anything of your python version).
-
-Setup poetry environment:
+Setup the environment:
 
 ```
-$ poetry install
+$ uv sync
 ```
 
-Then enter the environment:
+Then run commands in the environment with `uv run`:
 
 ```
-$ poetry shell
+$ uv run pytest
 ```
 
 ## pre-commit
 
 To check codes at the commit, use [pre-commit](https://pre-commit.com/).
 
-`pre-commit` command will be installed in the poetry environment.
+`pre-commit` command will be installed in the uv environment.
 
 First, run:
 
