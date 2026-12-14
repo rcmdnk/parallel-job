@@ -7,7 +7,8 @@ from .parallel import parallel_wrapper
 from .utils import num_string
 
 if TYPE_CHECKING:
-    from typing import Any, Callable
+    from collections.abc import Callable
+    from typing import Any
 
     from .type_helper import ArgsList, KwargsList
 
@@ -20,36 +21,34 @@ def test_parallel(
     n_jobs: int = 1,
     verbose: int = 0,
     backends: list[str] | None = None,
-    name: str = "",
+    name: str = '',
     log_level: int = 20,
-    fig_type: str = "jpg",
+    fig_type: str = 'jpg',
 ) -> None:
-    """
-    Test parallel execution using different backends and visualize the results.
-    """
+    """Test parallel execution using different backends and visualize the results."""
     import logging
 
-    logging.basicConfig(level=log_level, format="%(message)s")
-    log = logging.getLogger("parallel")
+    logging.basicConfig(level=log_level, format='%(message)s')
+    log = logging.getLogger('parallel')
 
     if backends is None:
         backends = [
-            "for_loop",
-            "list_comprehension",
-            "async_run",
-            "threading_run",
-            "pool",
-            "process",
-            "thread_pool_executor",
-            "process_pool_executor",
-            "joblib_loky",
-            "joblib_threading",
-            "subinterpreter_json_pickle",
-            "subinterpreter_pickle_pickle",
+            'for_loop',
+            'list_comprehension',
+            'async_run',
+            'threading_run',
+            'pool',
+            'process',
+            'thread_pool_executor',
+            'process_pool_executor',
+            'joblib_loky',
+            'joblib_threading',
+            'subinterpreter_json_pickle',
+            'subinterpreter_pickle_pickle',
         ]
 
-    name = name or func.__name__
-    log.info(f"testing {name}\n---")
+    name = name or func.__name__  # ty: ignore[missing-attribute]
+    log.info(f'testing {name}\n---')
 
     ret = {}
     for backend in backends:
@@ -63,13 +62,13 @@ def test_parallel(
             measure_time=True,
         )
         log.info(
-            f"{backend:25s}: {num_string((ret[backend][1][1] - ret[backend][1][0]).total_seconds())}s"
+            f'{backend:25s}: {num_string((ret[backend][1][1] - ret[backend][1][0]).total_seconds())}s'
         )
     ref = [x[0] for x in list(ret.values())[0][0]]
     for x in ret:
         v = [x[0] for x in ret[x][0]]
         if v != ref:
-            log.info(f"{x} is different from ref")
+            log.info(f'{x} is different from ref')
             log.info(v)
             log.info(ref)
 
@@ -78,7 +77,7 @@ def test_parallel(
 
     for backend in ret:
         waterfall_chart(
-            f"{name}_{backend}",
+            f'{name}_{backend}',
             ret[backend][1][0],
             ret[backend][1][1],
             [x[1] for x in ret[backend][0]],
@@ -90,12 +89,11 @@ def test_parallel(
     width = [(x[1][1] - x[1][0]).total_seconds() for x in ret.values()]
     from .chart import summary_chart
 
-    summary_chart(f"{name}_summary", names, width, fig_type)
+    summary_chart(f'{name}_summary', names, width, fig_type)
 
 
 def sleep_1(x: int) -> int:
-    """
-    Sleep 1 seconds and return input value.
+    """Sleep 1 seconds and return input value.
 
     Parameters
     ----------
@@ -106,6 +104,7 @@ def sleep_1(x: int) -> int:
     -------
     int
         The input value.
+
     """
     import time
 
@@ -114,8 +113,7 @@ def sleep_1(x: int) -> int:
 
 
 def sleep(x: int) -> int:
-    """
-    Sleep for a given number of seconds.
+    """Sleep for a given number of seconds.
 
     Parameters
     ----------
@@ -126,6 +124,7 @@ def sleep(x: int) -> int:
     -------
     int
         The input value.
+
     """
     import time
 
@@ -134,8 +133,7 @@ def sleep(x: int) -> int:
 
 
 def n_prime(start: int, end: int) -> int:
-    """
-    Count the number of prime numbers in a given range.
+    """Count the number of prime numbers in a given range.
 
     Parameters
     ----------
@@ -148,21 +146,21 @@ def n_prime(start: int, end: int) -> int:
     -------
     int
         Number of prime numbers in the range.
+
     """
     n = 0
     for i in range(start, end + 1):
         if i <= 1:
             continue
         for j in range(2, int(i**0.5) + 1):
-            if i % j == 0:  # noqa: S001
+            if i % j == 0:
                 continue
         n += 1
     return n
 
 
 def n_prime_none(start: int, end: int) -> None:
-    """
-    Count the number of prime numbers in a given range, and always return nothing.
+    """Count the number of prime numbers in a given range, and always return nothing.
 
     Parameters
     ----------
@@ -174,5 +172,6 @@ def n_prime_none(start: int, end: int) -> None:
     Returns
     -------
     None
+
     """
     _ = n_prime(start, end)

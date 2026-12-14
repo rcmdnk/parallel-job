@@ -1,6 +1,5 @@
-def num_string(x: int | float) -> str:
-    """
-    Format a number as a string, using 0 decimal places if >= 1000, otherwise 3 significant figures.
+def num_string(x: float) -> str:
+    """Format a number as a string, using 0 decimal places if >= 1000, otherwise 3 significant figures.
 
     Parameters
     ----------
@@ -11,13 +10,13 @@ def num_string(x: int | float) -> str:
     -------
     str
         The formatted number.
+
     """
-    return f"{x:.0f}" if x >= 1000 else f"{x:.3g}"
+    return f'{x:.0f}' if x >= 1000 else f'{x:.3g}'
 
 
 def cpu_count(n_jobs: int | None) -> int:
-    """
-    Return number of CPU cores to be used based on the input.
+    """Return number of CPU cores to be used based on the input.
 
     Parameters
     ----------
@@ -29,6 +28,7 @@ def cpu_count(n_jobs: int | None) -> int:
     -------
     int
         Adjusted number of CPU cores.
+
     """
     if n_jobs is None:
         import joblib

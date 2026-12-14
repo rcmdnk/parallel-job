@@ -3,11 +3,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from typing import Any, Callable
+    from collections.abc import Callable
+    from typing import Any
 
 
 def get_indent(doc: str) -> int:
-    lines = doc.split("\n")
+    lines = doc.split('\n')
     if len(lines) < 2:
         return 0
 
@@ -17,9 +18,9 @@ def get_indent(doc: str) -> int:
 
 
 def add_indent(doc: str, indent: int) -> str:
-    lines = doc.split("\n")
-    return "\n".join(
-        " " * indent + line if line.strip() != "" else "" for line in lines
+    lines = doc.split('\n')
+    return '\n'.join(
+        ' ' * indent + line if line.strip() != '' else '' for line in lines
     )
 
 
@@ -37,29 +38,29 @@ def append_docstring(doc: str) -> Callable[..., Any]:
 
 
 docs = {
-    "func": """func : Callable[..., Any]
+    'func': """func : Callable[..., Any]
     The function to execute.""",
-    "args_list": """args_list : Sized[tuple[Any]]
+    'args_list': """args_list : Sized[tuple[Any]]
     The positional arguments for the function. Each task should have its
     own tuple of arguments.""",
-    "kwargs_list": """kwargs_list : Sized[dict[str, Any]] | None
+    'kwargs_list': """kwargs_list : Sized[dict[str, Any]] | None
     The keyword arguments for the function. Each task should have its own
     dictionary of arguments or give None to use an empty dictionary for
     all.""",
-    "n_jobs": """n_jobs : int | None
+    'n_jobs': """n_jobs : int | None
     Number of CPU cores to be used. If None, use all physical cores. If -1,
     use all logical cores. If 0 or 1, run in serial. If negative, use all
     logical cores + 1 + n_jobs.""",
-    "verbose": """verbose : int
+    'verbose': """verbose : int
     Verbosity level for joblib backend.""",
-    "backend": """backend : str
+    'backend': """backend : str
     The backend to use for parallel execution. Allowed values are
     'for_loop', 'list_comprehension', 'async_job', 'threading_job', 'poo',
     'process', 'thread_pool_executor', 'process_pool_executor',
     'joblib' (='joblib_loky'), 'joblib_threading' and 'subinterpreter'.""",
-    "i": """i : int
+    'i': """i : int
     The index of the task.""",
-    "measure_time": """measure_time : bool
+    'measure_time': """measure_time : bool
     Whether to measure time for each task. If True, each job result has a
     tuple of (original_result, start_end_tuple)..""",
 }
