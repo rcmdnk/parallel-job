@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import inspect
-import sys
 import textwrap
+
+# Subinterpreters cannot load the C datetime module and return
+# _pydatetime.datetime objects. Use the same class in the main process
+# so that the measured times can be compared with each other.
+from _pydatetime import datetime  # ty: ignore[import-not-found]
 from functools import partial, wraps
 from typing import TYPE_CHECKING
 
@@ -15,14 +19,6 @@ from .doc import (
 )
 from .type_helper import ArgsList, KwargsList
 from .utils import cpu_count
-
-if sys.version_info >= (3, 12):
-    # Subinterpreters (3.12+) cannot load the C datetime module and return
-    # _pydatetime.datetime objects. Use the same class in the main process
-    # so that the measured times can be compared with each other.
-    from _pydatetime import datetime  # ty: ignore[import-not-found]
-else:
-    from datetime import datetime
 
 if TYPE_CHECKING:
     import multiprocessing.queues

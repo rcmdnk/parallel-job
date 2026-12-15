@@ -7,7 +7,7 @@
 
 ## Requirement
 
-- Python 3.12, 3.11, 3.10
+- Python >= 3.12
 - uv (For development)
 
 ## Installation

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -8,11 +8,6 @@ from git import Repo
 from git.exc import InvalidGitRepositoryError
 
 from parallel_job import __version__
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:
-    import tomli as tomllib  # ty: ignore[import-not-found]
 
 
 def test_version() -> None:
